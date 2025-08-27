@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrameArt Pro - In Ảnh 4K Cao Cấp | Khung Tráng Gương Hàn Quốc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+    <style>
+        * { font-family: 'Be Vietnam Pro', sans-serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .before-after-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .before-after-slider {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            cursor: grab;
+            user-select: none;
+        }
+        
+        .before-after-slider:active {
+            cursor: grabbing;
+        }
+        
+        .image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .after-container {
+            clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 50% 100%);
+            transition: clip-path 0.1s ease-out;
+        }
+        
+        .slider-handle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: white;
+            z-index: 10;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+        
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 15;
+            pointer-events: none;
+            border: 4px solid #3b82f6;
+        }
+        
+        .demo-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+            color: white;
+        }
+        
+        .before-demo {
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+        }
+        
+        .after-demo {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #7c3aed 100%);
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+        
+        .pricing-card.popular {
+            border: 3px solid #3b82f6;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular::before {
+            content: '🔥 PHỔ BIẾN NHẤT';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .process-step {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .process-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .process-step:hover::before {
+            opacity: 1;
+        }
+        
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.4);
+        }
+        
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 20px;
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: floatRandom 15s linear infinite;
+        }
+        
+        @keyframes floatRandom {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+        }
+        
+        .policy-section {
+            background: #f8fafc;
+        }
+        
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Floating Background Elements -->
+    <div class="floating-elements">
+        <div class="floating-element text-6xl" style="left: 10%; animation-delay: 0s;">📸</div>
+        <div class="floating-element text-4xl" style="left: 80%; animation-delay: 5s;">🖼️</div>
+        <div class="floating-element text-5xl" style="left: 60%; animation-delay: 10s;">✨</div>
+    </div>
+
+    <!-- Header/Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold gradient-text">FrameArt Pro</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium">Trang chủ</a>
+                    <a href="#services" class="text-gray-700 hover:text-blue-600 font-medium">Dịch vụ</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-blue-600 font-medium">Bảng giá</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-blue-600 font-medium">Thư viện</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium">Liên hệ</a>
+                </div>
+                <button onclick="openZalo()" class="bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition-colors">
+                    📱 Đặt hàng
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <h1 class="text-5xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+                        In Ảnh 4K
+                        <span class="block text-yellow-300">Siêu Sắc Nét</span>
+                    </h1>
+                    <p class="text-xl text-white/90 mb-8 leading-relaxed">
+                        Chuyên chỉnh sửa và in ảnh 4K với khung tráng gương cao cấp từ Hàn Quốc. 
+                        Biến những khoảnh khắc đẹp thành tác phẩm nghệ thuật.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 mb-8">
+                        <a href="#pricing" class="cta-button text-center">
+                            🔥 Xem Bảng Giá
+                        </a>
+                        <button onclick="openZalo()" class="bg-white/20 backdrop-blur-md text-white px-8 py-4 rounded-full font-semibold hover:bg-white/30 transition-all">
+                            📱 Tư Vấn Miễn Phí
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-8 text-white/80">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold">5000+</div>
+                            <div class="text-sm">Khách hàng</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold">4.9★</div>
+                            <div class="text-sm">Đánh giá</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold">24h</div>
+                            <div class="text-sm">Giao hàng</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left" class="floating-animation">
+                    <div class="before-after-container">
+                        <div class="before-after-slider" id="heroSlider">
+                            <div class="image-container">
+                                <div class="demo-image before-demo">
+                                    <div>
+                                        <div class="text-6xl mb-4">📱</div>
+                                        <div class="text-2xl">Ảnh từ điện thoại</div>
+                                        <div class="text-lg opacity-80 mt-2">Độ phân giải thấp • Màu nhạt</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="image-container after-container" id="heroAfterContainer">
+                                <div class="demo-image after-demo">
+                                    <div>
+                                        <div class="text-6xl mb-4">✨</div>
+                                        <div class="text-2xl">Sau chỉnh sửa 4K</div>
+                                        <div class="text-lg opacity-90 mt-2">Siêu sắc nét • Màu sống động</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="slider-handle" id="heroSliderHandle">
+                                <div class="slider-button">
+                                    <div class="text-blue-600 font-bold">⟷</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div data-aos="fade-up" data-aos-delay="0">
+                    <div class="stats-counter" data-target="5000">0</div>
+                    <div class="text-gray-600 font-medium">Khách hàng hài lòng</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <div class="stats-counter" data-target="15000">0</div>
+                    <div class="text-gray-600 font-medium">Ảnh đã in</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <div class="stats-counter" data-target="98">0</div>
+                    <div class="text-gray-600 font-medium">% Khách quay lại</div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <div class="stats-counter" data-target="24">0</div>
+                    <div class="text-gray-600 font-medium">Giờ giao hàng</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Dịch Vụ Chuyên Nghiệp</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Từ chỉnh sửa ảnh AI đến in ấn và đóng khung cao cấp, chúng tôi mang đến trải nghiệm hoàn hảo
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="process-step" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="text-xl font-bold mb-4">AI Enhancement 4K</h3>
+                    <p class="text-gray-600 mb-4">Nâng cấp độ phân giải lên 4K bằng AI, tăng độ sắc nét và chi tiết gấp 4 lần</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Tăng độ phân giải 300%</li>
+                        <li>• Khử nhiễu thông minh</li>
+                        <li>• Tối ưu màu sắc tự động</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="text-xl font-bold mb-4">Color Grading Pro</h3>
+                    <p class="text-gray-600 mb-4">Chỉnh màu chuyên nghiệp như phim Hollywood, cân bằng ánh sáng hoàn hảo</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Cân bằng trắng chính xác</li>
+                        <li>• Tăng độ tương phản</li>
+                        <li>• Màu sắc sống động tự nhiên</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">🖼️</div>
+                    <h3 class="text-xl font-bold mb-4">Khung Tráng Cao Cấp</h3>
+                    <p class="text-gray-600 mb-4">Khung nhôm Hàn Quốc, tráng gương chống oxy hóa, bảo quản lâu dài</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Khung nhôm cao cấp</li>
+                        <li>• Tráng gương chống UV</li>
+                        <li>• Bảo hành 5 năm</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="text-xl font-bold mb-4">Giao Hàng Nhanh</h3>
+                    <p class="text-gray-600 mb-4">Giao hàng trong ngày tại TP.HCM, toàn quốc trong 1-2 ngày</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Giao trong ngày HCM</li>
+                        <li>• Đóng gói chuyên nghiệp</li>
+                        <li>• Bảo hiểm 100%</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 class="text-xl font-bold mb-4">Cam Kết Chất Lượng</h3>
+                    <p class="text-gray-600 mb-4">Không hài lòng chỉnh lại miễn phí, lỗi kỹ thuật hoàn tiền 100%</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Chỉnh lại miễn phí</li>
+                        <li>• Hoàn tiền nếu lỗi</li>
+                        <li>• Hỗ trợ 24/7</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">💎</div>
+                    <h3 class="text-xl font-bold mb-4">Tư Vấn Miễn Phí</h3>
+                    <p class="text-gray-600 mb-4">Tư vấn khổ ảnh, màu sắc, bố cục phù hợp với không gian của bạn</p>
+                    <ul class="text-sm text-gray-500 space-y-1">
+                        <li>• Tư vấn khổ ảnh</li>
+                        <li>• Thiết kế bố cục</li>
+                        <li>• Chọn màu phù hợp</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Bảng Giá Ưu Đãi</h2>
+                <p class="text-xl text-gray-600 mb-8">Giá cả minh bạch, chất lượng đảm bảo</p>
+                <div class="bg-red-100 border border-red-300 rounded-lg p-4 inline-block">
+                    <p class="text-red-700 font-semibold">🔥 Khuyến mãi: Giảm 60% tất cả khổ ảnh - Chỉ còn 2 ngày!</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- Basic Package -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="p-8">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold mb-2">Gói Cơ Bản</h3>
+                            <div class="text-4xl mb-4">📱</div>
+                            <div class="text-sm text-gray-500 mb-2">13×18cm</div>
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="text-gray-400 line-through">99.000đ</span>
+                                <span class="text-3xl font-bold text-red-600">39.000đ</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>In 4K siêu sắc nét</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Khung tráng gương</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Chỉnh ảnh miễn phí</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Bảo hành 12 tháng</span>
+                            </li>
+                        </ul>
+                        
+                        <button onclick="orderSize('13x18', '39.000đ')" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Đặt Ngay
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Popular Package -->
+                <div class="pricing-card popular" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-8 pt-16">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold mb-2">Gói Phổ Biến</h3>
+                            <div class="text-4xl mb-4">🖼️</div>
+                            <div class="text-sm text-gray-500 mb-2">20×30cm</div>
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="text-gray-400 line-through">199.000đ</span>
+                                <span class="text-3xl font-bold text-red-600">79.000đ</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>In 4K siêu sắc nét</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Khung tráng gương</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Chỉnh ảnh miễn phí</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Giao nhanh trong ngày</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Tư vấn bố trí</span>
+                            </li>
+                        </ul>
+                        
+                        <button onclick="orderSize('20x30', '79.000đ')" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 transition-all">
+                            Đặt Ngay - Phổ Biến
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Premium Package -->
+                <div class="pricing-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-8">
+                        <div class="text-center mb-6">
+                            <h3 class="text-2xl font-bold mb-2">Gói Cao Cấp</h3>
+                            <div class="text-4xl mb-4">🏠</div>
+                            <div class="text-sm text-gray-500 mb-2">40×60cm</div>
+                            <div class="flex items-center justify-center gap-2">
+                                <span class="text-gray-400 line-through">599.000đ</span>
+                                <span class="text-3xl font-bold text-red-600">199.000đ</span>
+                            </div>
+                        </div>
+                        
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>In 4K siêu sắc nét</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Khung tráng gương</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Chỉnh ảnh chuyên nghiệp</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Đóng gói cao cấp</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Tư vấn không gian</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-green-500">✓</span>
+                                <span>Bảo hành 24 tháng</span>
+                            </li>
+                        </ul>
+                        
+                        <button onclick="orderSize('40x60', '199.000đ')" class="w-full bg-purple-600 text-white py-3 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                            Đặt Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Price Table -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden" data-aos="fade-up">
+                <div class="bg-gradient-to-r from-gray-900 to-gray-800 text-white p-6 text-center">
+                    <h3 class="text-2xl font-bold">Bảng Giá Chi Tiết Tất Cả Khổ</h3>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-left font-semibold">Kích Thước</th>
+                                <th class="px-6 py-4 text-center font-semibold">Mô Tả</th>
+                                <th class="px-6 py-4 text-center font-semibold">Giá Gốc</th>
+                                <th class="px-6 py-4 text-center font-semibold">Giá Khuyến Mãi</th>
+                                <th class="px-6 py-4 text-center font-semibold">Hành Động</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium">13×18cm</td>
+                                <td class="px-6 py-4 text-center text-gray-600">Ảnh để bàn</td>
+                                <td class="px-6 py-4 text-center text-gray-400 line-through">99.000đ</td>
+                                <td class="px-6 py-4 text-center text-red-600 font-bold">39.000đ</td>
+                                <td class="px-6 py-4 text-center">
+                                    <button onclick="orderSize('13x18', '39.000đ')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Đặt hàng
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium">15×21cm</td>
+                                <td class="px-6 py-4 text-center text-gray-600">Ảnh A5</td>
+                                <td class="px-6 py-4 text-center text-gray-400 line-through">129.000đ</td>
+                                <td class="px-6 py-4 text-center text-red-600 font-bold">49.000đ</td>
+                                <td class="px-6 py-4 text-center">
+                                    <button onclick="orderSize('15x21', '49.000đ')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Đặt hàng
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-blue-50 transition-colors bg-blue-50 border-l-4 border-blue-500">
+                                <td class="px-6 py-4 font-medium text-blue-600">20×30cm ⭐</td>
+                                <td class="px-6 py-4 text-center text-blue-600 font-medium">Phổ biến nhất</td>
+                                <td class="px-6 py-4 text-center text-gray-400 line-through">199.000đ</td>
+                                <td class="px-6 py-4 text-center text-red-600 font-bold">79.000đ</td>
+                                <td class="px-6 py-4 text-center">
+                                    <button onclick="orderSize('20x30', '79.000đ')" class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all">
+                                        Đặt ngay
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium">30×40cm</td>
+                                <td class="px-6 py-4 text-center text-gray-600">Treo tường</td>
+                                <td class="px-6 py-4 text-center text-gray-400 line-through">349.000đ</td>
+                                <td class="px-6 py-4 text-center text-red-600 font-bold">129.000đ</td>
+                                <td class="px-6 py-4 text-center">
+                                    <button onclick="orderSize('30x40', '129.000đ')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Đặt hàng
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium">40×60cm</td>
+                                <td class="px-6 py-4 text-center text-gray-600">Phòng khách</td>
+                                <td class="px-6 py-4 text-center text-gray-400 line-through">599.000đ</td>
+                                <td class="px-6 py-4 text-center text-red-600 font-bold">199.000đ</td>
+                                <td class="px-6 py-4 text-center">
+                                    <button onclick="orderSize('40x60', '199.000đ')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Đặt hàng
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium">50×75cm</td>
+                                <td class="px-6 py-4 text-center text-gray-600">Cao cấp</td>
+                                <td class="px-6 py-4 text-center text-gray-400 line-through">899.000đ</td>
+                                <td class="px-6 py-4 text-center text-red-600 font-bold">299.000đ</td>
+                                <td class="px-6 py-4 text-center">
+                                    <button onclick="orderSize('50x75', '299.000đ')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Đặt hàng
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-gray-50 transition-colors">
+                                <td class="px-6 py-4 font-medium">60×90cm</td>
+                                <td class="px-6 py-4 text-center text-gray-600">Siêu lớn</td>
+                                <td class="px-6 py-4 text-center text-gray-400 line-through">1.299.000đ</td>
+                                <td class="px-6 py-4 text-center text-red-600 font-bold">399.000đ</td>
+                                <td class="px-6 py-4 text-center">
+                                    <button onclick="orderSize('60x90', '399.000đ')" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Đặt hàng
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Thư Viện Tác Phẩm</h2>
+                <p class="text-xl text-gray-600">Những khoảnh khắc đẹp được biến thành tác phẩm nghệ thuật</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-pink-400 to-purple-600 flex items-center justify-center text-white text-6xl">
+                        👰
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="font-bold text-lg mb-2">Ảnh Cưới Lãng Mạn</h3>
+                        <p class="text-gray-600 text-sm">Khổ 40×60cm • Khung tráng gương</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-blue-400 to-cyan-600 flex items-center justify-center text-white text-6xl">
+                        👨‍👩‍👧‍👦
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="font-bold text-lg mb-2">Ảnh Gia Đình Ấm Áp</h3>
+                        <p class="text-gray-600 text-sm">Khổ 30×40cm • Khung tráng gương</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-green-400 to-teal-600 flex items-center justify-center text-white text-6xl">
+                        🌅
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="font-bold text-lg mb-2">Phong Cảnh Thiên Nhiên</h3>
+                        <p class="text-gray-600 text-sm">Khổ 50×75cm • Khung tráng gương</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-yellow-400 to-orange-600 flex items-center justify-center text-white text-6xl">
+                        🎓
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="font-bold text-lg mb-2">Ảnh Tốt Nghiệp</h3>
+                        <p class="text-gray-600 text-sm">Khổ 20×30cm • Khung tráng gương</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center text-white text-6xl">
+                        🐕
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="font-bold text-lg mb-2">Ảnh Thú Cưng Đáng Yêu</h3>
+                        <p class="text-gray-600 text-sm">Khổ 15×21cm • Khung tráng gương</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="500">
+                    <div class="aspect-[4/3] bg-gradient-to-br from-indigo-400 to-blue-600 flex items-center justify-center text-white text-6xl">
+                        🏢
+                    </div>
+                    <div class="p-6 bg-white">
+                        <h3 class="font-bold text-lg mb-2">Ảnh Kiến Trúc Hiện Đại</h3>
+                        <p class="text-gray-600 text-sm">Khổ 60×90cm • Khung tráng gương</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Khách Hàng Nói Gì</h2>
+                <p class="text-xl text-gray-600">Hơn 5000 khách hàng tin tưởng và hài lòng</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                            L
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold">Linh Nguyễn</div>
+                            <div class="text-sm text-gray-500">Khách hàng VIP</div>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-3">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 italic">
+                        "Chất lượng ảnh in 4K thật sự tuyệt vời! Màu sắc sống động, khung đẹp. 
+                        Đã đặt 5 bức cho phòng khách, ai cũng khen ngợi."
+                    </p>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-cyan-600 rounded-full flex items-center justify-center text-white font-bold">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold">Minh Trần</div>
+                            <div class="text-sm text-gray-500">Nhiếp ảnh gia</div>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-3">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 italic">
+                        "Là nhiếp ảnh gia, tôi rất khó tính về chất lượng in. 
+                        FrameArt Pro đã làm tôi hài lòng hoàn toàn. Sẽ giới thiệu cho khách hàng."
+                    </p>
+                </div>
+                
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-teal-600 rounded-full flex items-center justify-center text-white font-bold">
+                            H
+                        </div>
+                        <div class="ml-4">
+                            <div class="font-semibold">Hương Lê</div>
+                            <div class="text-sm text-gray-500">Cô dâu 2024</div>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-3">⭐⭐⭐⭐⭐</div>
+                    <p class="text-gray-600 italic">
+                        "Ảnh cưới được in và đóng khung rất đẹp. 
+                        Giao hàng đúng hẹn, đóng gói cẩn thận. Giá cả hợp lý, chất lượng tuyệt vời!"
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Quy Trình Đặt Hàng</h2>
+                <p class="text-xl text-gray-600">Chỉ 4 bước đơn giản để có tác phẩm hoàn hảo</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center" data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        1
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Gửi Ảnh</h3>
+                    <p class="text-gray-600">Gửi ảnh qua Zalo hoặc Messenger. Hỗ trợ mọi định dạng.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        2
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Tư Vấn & Báo Giá</h3>
+                    <p class="text-gray-600">Tư vấn khổ ảnh phù hợp, báo giá chi tiết và thời gian hoàn thành.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-20 h-20 bg-gradient-to-br from-pink-500 to-red-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        3
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Chỉnh Sửa & Duyệt</h3>
+                    <p class="text-gray-600">Chỉnh sửa ảnh 4K, gửi preview để khách hàng duyệt trước khi in.</p>
+                </div>
+                
+                <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-20 h-20 bg-gradient-to-br from-red-500 to-orange-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-4">
+                        4
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">In & Giao Hàng</h3>
+                    <p class="text-gray-600">In ảnh, đóng khung chuyên nghiệp và giao hàng tận nơi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Info Section -->
+    <section id="contact" class="contact-info py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-white mb-4">Liên Hệ & Thông Tin</h2>
+                <p class="text-xl text-gray-300">Chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Contact Info -->
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8" data-aos="fade-up" data-aos-delay="0">
+                    <h3 class="text-2xl font-bold text-white mb-6">📞 Thông Tin Liên Hệ</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                                📱
+                            </div>
+                            <div>
+                                <div class="text-white font-semibold">Hotline</div>
+                                <div class="text-gray-300">0967.680.103</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                                💬
+                            </div>
+                            <div>
+                                <div class="text-white font-semibold">Zalo</div>
+                                <div class="text-gray-300">0967.680.103</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                                📧
+                            </div>
+                            <div>
+                                <div class="text-white font-semibold">Email</div>
+                                <div class="text-gray-300">frameart.pro@gmail.com</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
+                                🌐
+                            </div>
+                            <div>
+                                <div class="text-white font-semibold">Website</div>
+                                <div class="text-gray-300">frameartpro.vn</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-white mb-6">📍 Địa Chỉ Cửa Hàng</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="text-white font-semibold mb-2">Cơ sở 1 - TP.HCM</div>
+                            <div class="text-gray-300 text-sm leading-relaxed">
+                                123 Nguyễn Văn Cừ, Quận 5<br>
+                                TP. Hồ Chí Minh<br>
+                                <span class="text-green-400">⏰ 8:00 - 22:00 (T2-CN)</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="text-white font-semibold mb-2">Cơ sở 2 - Hà Nội</div>
+                            <div class="text-gray-300 text-sm leading-relaxed">
+                                456 Trần Duy Hưng, Cầu Giấy<br>
+                                Hà Nội<br>
+                                <span class="text-green-400">⏰ 8:00 - 22:00 (T2-CN)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-blue-500/20 rounded-lg p-3 mt-4">
+                            <div class="text-blue-300 text-sm">
+                                🚚 <strong>Giao hàng toàn quốc</strong><br>
+                                • HCM & HN: Trong ngày<br>
+                                • Tỉnh khác: 1-2 ngày
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social & Quick Actions -->
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-bold text-white mb-6">🔗 Kết Nối & Đặt Hàng</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <a href="#" onclick="openZalo()" class="social-icon">
+                            💬
+                        </a>
+                        <a href="#" onclick="openMessenger()" class="social-icon">
+                            📘
+                        </a>
+                        <a href="#" class="social-icon">
+                            📷
+                        </a>
+                        <a href="#" class="social-icon">
+                            📺
+                        </a>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <button onclick="openZalo()" class="w-full bg-green-600 text-white py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors">
+                            📱 Đặt Hàng Qua Zalo
+                        </button>
+                        <button onclick="openMessenger()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            💬 Chat Messenger
+                        </button>
+                        <button onclick="callHotline()" class="w-full bg-red-600 text-white py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors">
+                            📞 Gọi Hotline
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Policies Section -->
+    <section class="policy-section py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Privacy Policy -->
+                <div class="bg-white rounded-xl p-6 shadow-sm" data-aos="fade-up" data-aos-delay="0">
+                    <div class="text-3xl mb-4">🛡️</div>
+                    <h3 class="text-lg font-bold mb-3">Chính Sách Bảo Mật</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Bảo mật thông tin khách hàng</li>
+                        <li>• Không chia sẻ ảnh với bên thứ 3</li>
+                        <li>• Xóa ảnh sau khi hoàn thành</li>
+                        <li>• Tuân thủ GDPR & CCPA</li>
+                    </ul>
+                </div>
+
+                <!-- Return Policy -->
+                <div class="bg-white rounded-xl p-6 shadow-sm" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-3xl mb-4">🔄</div>
+                    <h3 class="text-lg font-bold mb-3">Chính Sách Đổi Trả</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Đổi trả trong 7 ngày</li>
+                        <li>• Lỗi kỹ thuật hoàn tiền 100%</li>
+                        <li>• Không hài lòng chỉnh lại miễn phí</li>
+                        <li>• Hỗ trợ 24/7</li>
+                    </ul>
+                </div>
+
+                <!-- Warranty Policy -->
+                <div class="bg-white rounded-xl p-6 shadow-sm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-lg font-bold mb-3">Chính Sách Bảo Hành</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Bảo hành khung 12-24 tháng</li>
+                        <li>• Bảo hành chất lượng in</li>
+                        <li>• Sửa chữa miễn phí</li>
+                        <li>• Thay thế nếu cần thiết</li>
+                    </ul>
+                </div>
+
+                <!-- Payment Policy -->
+                <div class="bg-white rounded-xl p-6 shadow-sm" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-3xl mb-4">💳</div>
+                    <h3 class="text-lg font-bold mb-3">Chính Sách Thanh Toán</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• COD toàn quốc</li>
+                        <li>• Chuyển khoản giảm 5%</li>
+                        <li>• Ví điện tử (Momo, ZaloPay)</li>
+                        <li>• Thẻ tín dụng quốc tế</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="text-2xl font-bold gradient-text mb-4">FrameArt Pro</div>
+                    <p class="text-gray-400 mb-4">
+                        Chuyên in ảnh 4K và khung tráng gương cao cấp. 
+                        Biến khoảnh khắc đẹp thành tác phẩm nghệ thuật.
+                    </p>
+                    <div class="text-sm text-gray-500">
+                        © 2024 FrameArt Pro. All rights reserved.
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Liên Kết Nhanh</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">Trang chủ</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Dịch vụ</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Bảng giá</a></li>
+                        <li><a href="#gallery" class="hover:text-white transition-colors">Thư viện</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Liên hệ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Dịch Vụ</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>In ảnh 4K siêu sắc nét</li>
+                        <li>Chỉnh sửa ảnh chuyên nghiệp</li>
+                        <li>Khung tráng gương cao cấp</li>
+                        <li>Tư vấn bố trí không gian</li>
+                        <li>Giao hàng toàn quốc</li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Liên Hệ</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <div>📱 Hotline: 0967.680.103</div>
+                        <div>💬 Zalo: 0967.680.103</div>
+                        <div>📧 Email: frameart.pro@gmail.com</div>
+                        <div>🌐 Website: frameartpro.vn</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>Thiết kế bởi FrameArt Pro Team • Phát triển với ❤️ tại Việt Nam</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Before/After Slider
+        class BeforeAfterSlider {
+            constructor(container) {
+                this.container = container;
+                this.afterContainer = container.querySelector('.after-container');
+                this.handle = container.querySelector('.slider-handle');
+                this.isDragging = false;
+                this.currentPosition = 50;
+                
+                this.init();
+            }
+            
+            init() {
+                this.container.addEventListener('mousedown', this.startDrag.bind(this));
+                document.addEventListener('mousemove', this.drag.bind(this));
+                document.addEventListener('mouseup', this.stopDrag.bind(this));
+                
+                this.container.addEventListener('touchstart', this.startDrag.bind(this));
+                document.addEventListener('touchmove', this.drag.bind(this));
+                document.addEventListener('touchend', this.stopDrag.bind(this));
+                
+                this.startAutoDemo();
+            }
+            
+            startDrag(e) {
+                this.isDragging = true;
+                this.stopAutoDemo();
+                e.preventDefault();
+            }
+            
+            drag(e) {
+                if (!this.isDragging) return;
+                
+                const rect = this.container.getBoundingClientRect();
+                const clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+                const x = clientX - rect.left;
+                const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+                
+                this.updatePosition(percentage);
+            }
+            
+            stopDrag() {
+                this.isDragging = false;
+            }
+            
+            updatePosition(percentage) {
+                this.currentPosition = percentage;
+                this.afterContainer.style.clipPath = `polygon(${percentage}% 0%, 100% 0%, 100% 100%, ${percentage}% 100%)`;
+                this.handle.style.left = `${percentage}%`;
+            }
+            
+            startAutoDemo() {
+                let direction = 1;
+                let position = 50;
+                
+                this.autoDemo = setInterval(() => {
+                    if (this.isDragging) return;
+                    
+                    position += direction * 1.5;
+                    
+                    if (position >= 75) direction = -1;
+                    if (position <= 25) direction = 1;
+                    
+                    this.updatePosition(position);
+                }, 100);
+                
+                setTimeout(() => {
+                    this.stopAutoDemo();
+                    this.updatePosition(50);
+                }, 8000);
+            }
+            
+            stopAutoDemo() {
+                if (this.autoDemo) {
+                    clearInterval(this.autoDemo);
+                    this.autoDemo = null;
+                }
+            }
+        }
+
+        // Initialize slider
+        document.addEventListener('DOMContentLoaded', function() {
+            const heroSlider = document.getElementById('heroSlider');
+            if (heroSlider) {
+                new BeforeAfterSlider(heroSlider);
+            }
+        });
+
+        // Stats Counter Animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 20);
+        }
+
+        // Intersection Observer for stats
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateCounter(entry.target, target);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.stats-counter').forEach(counter => {
+            statsObserver.observe(counter);
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact functions
+        function openZalo() {
+            const message = encodeURIComponent("Mình quan tâm đến dịch vụ in ảnh 4K của FrameArt Pro, muốn được tư vấn!");
+            window.open(`https://zalo.me/0967680103`, '_blank');
+        }
+
+        function openMessenger() {
+            window.open(`https://www.facebook.com/messages/t/frameartpro`, '_blank');
+        }
+
+        function callHotline() {
+            window.open('tel:0967680103');
+        }
+
+        function orderSize(size, price) {
+            const message = encodeURIComponent(`Mình muốn đặt in ảnh khổ ${size} với giá ${price}. Nhờ shop tư vấn chi tiết!`);
+            window.open(`https://zalo.me/0967680103`, '_blank');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white/95');
+            } else {
+                navbar.classList.remove('bg-white/95');
+            }
+        });
+
+        // Mobile menu toggle (if needed)
+        function toggleMobileMenu() {
+            // Implementation for mobile menu
+        }
+
+        // Floating elements animation
+        function createFloatingElements() {
+            const container = document.querySelector('.floating-elements');
+            const elements = ['📸', '🖼️', '✨', '🎨', '📷', '🌟'];
+            
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const element = document.createElement('div');
+                    element.className = 'floating-element';
+                    element.textContent = elements[Math.floor(Math.random() * elements.length)];
+                    element.style.left = Math.random() * 100 + '%';
+                    element.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+                    element.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    
+                    container.appendChild(element);
+                    
+                    setTimeout(() => {
+                        element.remove();
+                    }, 15000);
+                }
+            }, 3000);
+        }
+
+        // Start floating elements
+        createFloatingElements();
+
+        // Performance optimization
+        let ticking = false;
+        function updateOnScroll() {
+            // Throttle scroll events
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    // Scroll-based animations here
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', updateOnScroll);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'975d6586d654dd44',t:'MTc1NjMxNjg3My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
